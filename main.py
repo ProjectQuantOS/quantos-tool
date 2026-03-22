@@ -3,6 +3,7 @@ from fastapi.security import APIKeyHeader
 from pydantic import BaseModel
 from pathlib import Path
 import subprocess
+import sys
 import os
 import shlex
 
@@ -60,7 +61,7 @@ def fs_write(req: WriteRequest):
 def run_tests(test_file: str = ""):
     target = _safe(BASE_PATH / test_file) if test_file else BASE_PATH
     res = subprocess.run(
-        ["pytest", str(target)],
+        [sys.executable, "-m", "pytest", str(target)],
         cwd=BASE_PATH,
         capture_output=True,
         text=True,
